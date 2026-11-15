@@ -1,0 +1,202 @@
+:root {
+  --bg: #faf5ec;
+  --surface: #fffdf8;
+  --ink: #2b1d14;
+  --muted: #7a6657;
+  --line: #e6dccb;
+  --accent: #b4532a;
+  --accent-ink: #fff;
+  --free: #2f7d4f;
+  --radius: 10px;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1410;
+    --surface: #271c16;
+    --ink: #f2e8da;
+    --muted: #b09b88;
+    --line: #3b2c23;
+    --accent: #e0814f;
+    --accent-ink: #1c1410;
+    --free: #6cc08b;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+}
+a { color: var(--accent); }
+img { max-width: 100%; display: block; }
+
+/* Typographic line breaking: balance headlines so no line ends on a lone word, and keep
+   paragraph text from leaving a single orphan word on its last line. Browsers that don't
+   support these simply wrap as usual. */
+h1, h2, h3, .subtitle, .cover-title, .pager a, .eyebrow { text-wrap: balance; }
+p, li, blockquote, .blurb, .prose, .more-links a { text-wrap: pretty; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* header / footer */
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding-top: 14px; padding-bottom: 14px; }
+.brand { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 1.05rem var(--serif); }
+.brand-mark { font-size: 1.4rem; }
+.header-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: .9rem; }
+.header-links a { text-decoration: none; white-space: nowrap; }
+.header-links a[aria-current] { color: var(--ink); font-weight: 600; }
+.site-footer { margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.site-footer p { margin: 0 0 8px; max-width: 62ch; }
+
+/* hero */
+.hero { padding: 48px 0 28px; max-width: 62ch; }
+.hero h1 { font: 700 clamp(2rem, 5vw, 3rem)/1.1 var(--serif); margin: 0 0 14px; letter-spacing: -.01em; }
+.hero p { color: var(--muted); margin: 0 0 20px; }
+.search input {
+  width: 100%; max-width: 380px; padding: 11px 14px;
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* grid */
+/* Narrow screens: one column of horizontal cards. From 700px up (see the media query
+   below) the grid switches to vertical cards, always at least 3 columns, as many as fit. */
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; grid-template-columns: 1fr; }
+.card { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: start; align-content: start; }
+.card[hidden] { display: none; }
+.card-cover { display: block; }
+/* cover_fit: whole: an odd-shaped cover (e.g. landscape) keeps its shape, sitting at the bottom of the usual 2:3 slot */
+.card-cover.cover-whole { display: flex; align-items: flex-end; aspect-ratio: 2 / 3; }
+.card-cover.cover-whole .cover { width: 100%; aspect-ratio: auto; }
+.card-cover.cover-whole .cover:has(img) img { position: static; display: block; height: auto; }
+.card-cover.cover-whole .cover:has(img) .cover-fallback { display: none; }
+.card-body h2 { font: 700 1.1rem/1.25 var(--serif); margin: 2px 0 4px; }
+.card-body h2 a { color: var(--ink); text-decoration: none; }
+.card-body h2 a:hover { color: var(--accent); }
+.eyebrow { margin: 0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.authors { margin: 0 0 6px; color: var(--muted); font-size: .9rem; }
+.blurb { margin: 0; font-size: .9rem; line-height: 1.5; font-style: italic; }
+.tag { display: inline-block; margin: 8px 0 0; padding: 1px 9px; font-size: .72rem; font-weight: 600; border-radius: 99px; border: 1px solid currentColor; }
+.tag-free { color: var(--free); }
+.tag-borrow { color: var(--muted); }
+.empty { color: var(--muted); }
+
+/* a second book in the same episode */
+.also { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.also h2 { font: 700 1.5rem/1.2 var(--serif); margin: 4px 0 4px; }
+.also-line { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }
+/* an extra book with its own cover: small cover on the left, text on the right */
+.also-with-cover { display: grid; grid-template-columns: 104px 1fr; gap: 0 22px; align-items: start; }
+.also-cover { display: block; width: 104px; margin-top: 6px; }
+.book-info h1 a, .book-info h2 a, .also h2 a { color: inherit; text-decoration: none; }
+.book-info h1 a:hover, .book-info h2 a:hover, .also h2 a:hover { color: var(--accent); }
+.ep-head { padding: 8px 0 26px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+.ep-meta { margin: 0 0 18px; color: var(--muted); font-size: .95rem; }
+.ep-meta:empty { display: none; }
+.ep-head .watch { margin: 0; }
+.ep-head .episode-notes { margin-top: 20px; }
+.ep-book .book-info h2 { font: 700 clamp(1.5rem, 3.6vw, 2.1rem)/1.15 var(--serif); margin: 4px 0 6px; letter-spacing: -.01em; }
+.ep-books-multi > .also:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.keys-hint { margin: 10px 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
+.episode-notes { margin-top: 18px; }
+.book-index { list-style: none; margin: 0 0 40px; padding: 0; columns: 320px; column-gap: 40px; }
+.book-index li { break-inside: avoid; padding: 6px 0; line-height: 1.4; }
+.book-index .bi-title { font: 700 1rem var(--serif); color: var(--ink); text-decoration: none; }
+.book-index .bi-title:hover { color: var(--accent); }
+.book-index .bi-authors { display: block; font-size: .85rem; color: var(--muted); }
+.book-index .bi-eps { display: block; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.book-index .bi-eps a { color: var(--accent); text-decoration: none; margin-right: 6px; }
+
+/* episodes without a book yet */
+.stubs { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
+.stubs h2 { font: 700 1.4rem var(--serif); margin: 0 0 6px; }
+.stubs > p { color: var(--muted); margin: 0 0 18px; max-width: 62ch; font-size: .92rem; }
+.episode-list { list-style: none; margin: 0; padding: 0; columns: 280px; column-gap: 40px; font-size: .95rem; }
+.episode-list li { break-inside: avoid; padding: 5px 0; }
+.episode-list li[hidden] { display: none; }
+/* Two columns inside each row: a fixed-width label and the text, so wrapped lines
+   line up under the text instead of under the label. */
+.episode-list a { display: grid; grid-template-columns: 2.8rem 1fr; column-gap: 6px; align-items: baseline; color: var(--ink); text-decoration: none; text-wrap: pretty; }
+.episode-list a:hover { color: var(--accent); }
+.ep-num { color: var(--accent); font-weight: 600; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+
+/* cover: placeholder underneath, image on top when present */
+.cover {
+  position: relative; aspect-ratio: 2 / 3; border-radius: 4px 8px 8px 4px; overflow: hidden;
+  container-type: inline-size; /* lets the title and author scale with the cover width */
+  background: hsl(var(--hue) 35% 30%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 8px 18px -8px rgb(40 20 10 / .45);
+}
+.cover::after { /* spine highlight */
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 5%;
+  background: linear-gradient(90deg, rgb(0 0 0 / .25), transparent); pointer-events: none;
+}
+.cover-fallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 12% 11%; color: hsl(var(--hue) 40% 94%); text-align: left;
+}
+.cover-title { font: 700 clamp(.72rem, 10.5cqi, 1.2rem)/1.15 var(--serif); overflow-wrap: anywhere; hyphens: auto; }
+.cover-author { font-size: clamp(.46rem, 5.2cqi, .7rem); letter-spacing: .04em; text-transform: uppercase; opacity: .8; overflow-wrap: anywhere; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--surface); }
+/* On the detail pages a real cover keeps its own proportions instead of being cropped to 2:3.
+   (The overview grid keeps the uniform 2:3 frame so the rows stay aligned.) */
+.book-cover .cover:has(img), .also-cover .cover:has(img) { aspect-ratio: auto; }
+.book-cover .cover:has(img) img, .also-cover .cover:has(img) img { position: static; display: block; height: auto; }
+.book-cover .cover:has(img) .cover-fallback, .also-cover .cover:has(img) .cover-fallback { display: none; }
+
+/* book page */
+.crumb { margin: 28px 0 8px; font-size: .9rem; }
+.crumb a { text-decoration: none; }
+.book { display: grid; gap: 28px 44px; grid-template-columns: 1fr; padding: 12px 0 8px; }
+.book-cover { width: min(240px, 60%); }
+.book-info h1, .ep-head h1 { font: 700 clamp(1.8rem, 4.5vw, 2.6rem)/1.12 var(--serif); margin: 4px 0 6px; letter-spacing: -.01em; }
+.subtitle { font: italic 1.15rem/1.4 var(--serif); color: var(--muted); margin: 0 0 8px; }
+.book-info .authors { font-size: 1.05rem; color: var(--ink); margin-bottom: 4px; }
+.facts { color: var(--muted); font-size: .88rem; margin: 0 0 18px; }
+.prose { max-width: 60ch; }
+.prose p { margin: 0 0 1em; }
+.prose .note { font-size: .88rem; color: var(--muted); }
+.prose blockquote { margin: 1.2em 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--accent); font-family: var(--serif); font-size: 1.05rem; }
+.prose blockquote p { margin: 0 0 .3em; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 14px; }
+.btn {
+  display: inline-block; padding: 10px 18px; border-radius: 99px; font-weight: 600; font-size: .92rem;
+  text-decoration: none; color: var(--ink); border: 1.5px solid var(--line); background: var(--surface);
+}
+.btn:hover { border-color: var(--accent); }
+.btn-buy { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-buy:hover { filter: brightness(1.08); }
+.btn-free { background: var(--free); color: var(--accent-ink); border-color: var(--free); }
+.more-links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; margin: 0; font-size: .9rem; }
+.watch { margin: 22px 0 0; }
+.btn-watch { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .92rem; }
+.pager a { color: var(--ink); text-decoration: none; max-width: 46%; }
+.pager a:hover { color: var(--accent); }
+.pager span { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.pager-next { text-align: right; margin-left: auto; }
+
+@media (min-width: 720px) {
+  .book { grid-template-columns: 260px 1fr; align-items: start; }
+  .book-cover { width: 100%; }
+}
+
+/* Vertical cards in a grid that never drops below 3 columns and keeps adding columns on
+   wide screens: 190px min * 3 + 2 gaps fits inside the page padding from 700px up. */
+@media (min-width: 700px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 40px 28px; }
+  .card { display: flex; flex-direction: column; gap: 14px; }
+  .card-cover { width: 100%; }
+}
+
+/* The home page uses the full width so the grid can grow. */
+.wide .wrap { max-width: none; padding-inline: clamp(16px, 3vw, 56px); }

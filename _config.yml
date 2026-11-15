@@ -1,0 +1,43 @@
+title: Brooklyn Coffee Shop Books
+tagline: Every book Thyme reads in the Brooklyn Coffee Shop shorts.
+description: A catalog of the books featured in the Brooklyn Coffee Shop internet shorts, with covers, short descriptions, and links to buy, borrow, or read them.
+
+# Served as a project page under the user site (custom domain kevin.melchert.xyz).
+# If this lives in its own repo "brooklyn-coffee-shop-books", this is the right baseurl.
+url: "https://kevin.melchert.xyz"
+baseurl: "/brooklyn-coffee-shop-books"
+
+# Affiliate IDs. Leave blank to link without affiliate tracking.
+# When any ID is set, a disclosure line is shown in the footer automatically.
+affiliates:
+  bookshop_id: ""   # bookshop.org affiliate ID -> https://bookshop.org/a/<id>/<isbn>
+  amazon_tag: ""    # Amazon Associates tracking ID, e.g. "yourname-20"
+
+collections:
+  episodes:
+    output: true
+    permalink: /episodes/:name/
+  books:
+    output: true
+    permalink: /books/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: episodes
+    values:
+      layout: episode
+  - scope:
+      path: ""
+      type: books
+    values:
+      layout: book
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - TODO.md
+  - Books.md
+  - script/
+  - vendor/

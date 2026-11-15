@@ -1,0 +1,18 @@
+{%- comment -%} A card for one episode in the home grid. Params: episode {%- endcomment -%}
+{%- assign ep = include.episode -%}
+{%- assign entry = ep.books | first -%}
+{%- assign bk = site.books | where: "slug", entry.book | first -%}
+<li class="card" data-search="{{ bk.title | append: ' ' | append: bk.subtitle | append: ' ' | append: bk.authors | join: ' ' | append: ' episode ' | append: ep.number | downcase | escape }}">
+  <a class="card-cover{% if bk.cover_fit == 'whole' %} cover-whole{% endif %}" href="{{ ep.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {% include cover.html book=bk %}
+  </a>
+  <div class="card-body">
+    <p class="eyebrow">Episode {{ ep.number }}</p>
+    <h2><a href="{{ ep.url | relative_url }}">{{ bk.title }}</a></h2>
+    {%- if bk.authors %}<p class="authors">{{ bk.authors | join: ", " }}</p>{% endif %}
+    <p class="blurb">{{ bk.blurb }}</p>
+    {%- assign more = ep.books.size | minus: 1 %}
+    {%- if more > 0 %}<p class="also-line">Also in this episode: {{ more }} more book{% if more > 1 %}s{% endif %}</p>{% endif %}
+    {%- if bk.free %}<p class="tag tag-free">Free to read</p>{% elsif bk.borrow %}<p class="tag tag-borrow">Borrowable</p>{% endif %}
+  </div>
+</li>

@@ -1,0 +1,44 @@
+{%- comment -%}
+  Action buttons for a book: free/borrow links first, then retailers generated from the ISBN
+  (or title + author when there is no ISBN), then any extra links from front matter.
+  Params: book
+{%- endcomment -%}
+{%- assign book = include.book -%}
+{%- assign q = book.isbn -%}
+{%- unless q and q != "" -%}
+  {%- assign q = book.search -%}
+{%- endunless -%}
+{%- unless q and q != "" -%}
+  {%- capture q %}{{ book.title }} {{ book.authors[0] }}{% endcapture -%}
+{%- endunless -%}
+
+{%- assign bookshop_id = site.affiliates.bookshop_id -%}
+{%- if bookshop_id != "" and book.isbn -%}
+  {%- capture bookshop_url %}https://bookshop.org/a/{{ bookshop_id }}/{{ book.isbn }}{% endcapture -%}
+{%- else -%}
+  {%- capture bookshop_url %}https://bookshop.org/search?keywords={{ q | uri_escape }}{% endcapture -%}
+{%- endif -%}
+
+{%- capture amazon_url %}https://www.amazon.com/s?k={{ q | uri_escape }}{% if site.affiliates.amazon_tag != "" %}&tag={{ site.affiliates.amazon_tag }}{% endif %}{% endcapture -%}
+
+<div class="actions">
+  {%- for link in book.free %}
+  <a class="btn btn-free" href="{{ link.url }}" rel="noopener">{{ link.label | default: "Read it free" }}</a>
+  {%- endfor %}
+  {%- for link in book.borrow %}
+  <a class="btn btn-borrow" href="{{ link.url }}" rel="noopener">{{ link.label | default: "Borrow it" }}</a>
+  {%- endfor %}
+  <a class="btn btn-buy" href="{{ bookshop_url }}" rel="sponsored noopener">Buy on Bookshop.org</a>
+  <a class="btn" href="{{ amazon_url }}" rel="sponsored noopener">Amazon</a>
+</div>
+
+{%- if book.links or book.goodreads %}
+<ul class="more-links">
+  {%- for link in book.links %}
+  <li><a href="{{ link.url }}" rel="noopener">{{ link.label }}</a></li>
+  {%- endfor %}
+  {%- if book.goodreads %}
+  <li><a href="{{ book.goodreads }}" rel="noopener">Goodreads</a></li>
+  {%- endif %}
+</ul>
+{%- endif %}

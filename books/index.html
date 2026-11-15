@@ -1,0 +1,47 @@
+---
+layout: default
+title: All books
+---
+{%- assign all_books = site.books | sort_natural: "title" -%}
+{%- assign all_eps = site.episodes | sort: "date" -%}
+
+<section class="hero">
+  <h1>All books</h1>
+  <p>{{ all_books.size }} books, A to Z, with the episodes they appear in.</p>
+  <label class="search">
+    <span class="visually-hidden">Filter books</span>
+    <input id="filter" type="search" placeholder="Filter by title, author or episode…" autocomplete="off">
+  </label>
+</section>
+
+<ul class="book-index" id="book-index">
+  {%- for bk in all_books %}
+  {%- capture hay %}{{ bk.title }} {{ bk.subtitle }} {{ bk.authors | join: " " }}{% for ep in all_eps %}{% for entry in ep.books %}{% if entry.book == bk.slug %} ep {{ ep.number }} {{ ep.title }}{% endif %}{% endfor %}{% endfor %}{% endcapture %}
+  <li data-search="{{ hay | downcase | escape }}">
+    <a class="bi-title" href="{{ bk.url | relative_url }}">{{ bk.title }}</a>
+    {%- if bk.authors %} <span class="bi-authors">{{ bk.authors | join: ", " }}</span>{% endif %}
+    <span class="bi-eps">
+      {%- for ep in all_eps %}{% for entry in ep.books %}{% if entry.book == bk.slug %}<a href="{{ ep.url | relative_url }}">{% if ep.number %}Ep. {{ ep.number }}{% else %}Ad{% endif %}</a> {% endif %}{% endfor %}{% endfor -%}
+    </span>
+  </li>
+  {%- endfor %}
+</ul>
+<p class="empty" id="empty" hidden>No books match that search.</p>
+
+<script>
+  (function () {
+    var input = document.getElementById('filter');
+    var items = document.querySelectorAll('#book-index li');
+    var empty = document.getElementById('empty');
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      items.forEach(function (li) {
+        var hit = !q || li.dataset.search.indexOf(q) !== -1;
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+      empty.hidden = shown !== 0;
+    });
+  })();
+</script>

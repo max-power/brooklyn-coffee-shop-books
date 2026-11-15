@@ -1,0 +1,7 @@
+{%- comment -%} Placeholder "cover" for an episode without a book. Params: title {%- endcomment -%}
+<div class="cover" style="--hue: {{ include.title | size | times: 37 | modulo: 360 }}">
+  <div class="cover-fallback" aria-hidden="true">
+    <span class="cover-title">No book<br>this time</span>
+    <span class="cover-author">{{ include.title }}</span>
+  </div>
+</div>

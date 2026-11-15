@@ -1,0 +1,19 @@
+{%- comment -%}
+  A book cover. Uses assets/covers/<book-slug>.jpg when it exists (see script/fetch_covers.rb),
+  and a typographic placeholder otherwise. With real_only=true it renders nothing when there is no image.
+  Params: book, real_only
+{%- endcomment -%}
+{%- assign bk = include.book -%}
+{%- assign local_cover = "/assets/covers/" | append: bk.slug | append: ".jpg" -%}
+{%- assign found = site.static_files | where: "path", local_cover | first -%}
+{%- if found or include.real_only != true -%}
+<div class="cover" style="--hue: {{ bk.title | size | times: 37 | modulo: 360 }}">
+  <div class="cover-fallback" aria-hidden="true">
+    <span class="cover-title">{{ bk.title }}</span>
+    <span class="cover-author">{{ bk.authors | join: ", " }}</span>
+  </div>
+  {%- if found %}
+  <img src="{{ local_cover | relative_url }}" alt="Cover of {{ bk.title | escape }}" loading="lazy">
+  {%- endif %}
+</div>
+{%- endif -%}

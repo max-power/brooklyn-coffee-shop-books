@@ -1,0 +1,54 @@
+---
+layout: default
+wide: true
+---
+{%- assign all_eps = site.episodes | sort: "date" | reverse -%}
+{%- assign book_eps = all_eps | where_exp: "e", "e.books" -%}
+{%- assign no_book_eps = site.episodes | where_exp: "e", "e.books == nil" | sort: "date" -%}
+
+<section class="hero">
+  <h1>The books behind the shorts</h1>
+  <p>{{ site.tagline }} {{ site.books.size }} books in {{ book_eps.size }} episodes so far. Tap a cover for the details, and where to buy, borrow, or read it free.</p>
+  <label class="search">
+    <span class="visually-hidden">Filter episodes</span>
+    <input id="filter" type="search" placeholder="Filter by title or author…" autocomplete="off">
+  </label>
+</section>
+
+<ul class="grid" id="grid">
+  {%- for ep in book_eps %}
+    {% include book-card.html episode=ep %}
+  {%- endfor %}
+</ul>
+<p class="empty" id="empty" hidden>No episodes match that search.</p>
+
+{%- if no_book_eps.size > 0 %}
+<section class="stubs">
+  <h2>Episodes with no book</h2>
+  <ul class="episode-list">
+    {%- for ep in no_book_eps %}
+    <li data-search="{{ ep.title | append: ' no book episode ' | append: ep.number | downcase | escape }}">
+      <a href="{{ ep.url | relative_url }}"><span class="ep-num">{% if ep.number %}Ep. {{ ep.number }}{% else %}Ad{% endif %}</span> {{ ep.title }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<script>
+  (function () {
+    var input = document.getElementById('filter');
+    var cards = document.querySelectorAll('#grid .card, .episode-list li');
+    var empty = document.getElementById('empty');
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (c) {
+        var hit = !q || c.dataset.search.indexOf(q) !== -1;
+        c.hidden = !hit;
+        if (hit) shown++;
+      });
+      empty.hidden = shown !== 0;
+    });
+  })();
+</script>
