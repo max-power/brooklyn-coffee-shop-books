@@ -1,6 +1,14 @@
 ---
 layout: default
 ---
+{%- comment %}Previous / next book, A to Z (the order of the books page).{% endcomment %}
+{%- assign all_books = site.books | sort_natural: "title" -%}
+{%- for b in all_books %}{% if b.url == page.url %}{% assign bidx = forloop.index0 %}{% endif %}{% endfor -%}
+{%- assign bprev_idx = bidx | minus: 1 -%}
+{%- assign bnext_idx = bidx | plus: 1 -%}
+{%- if bidx > 0 %}{% assign prev_book = all_books[bprev_idx] %}{% endif -%}
+{%- assign next_book = all_books[bnext_idx] -%}
+
 <p class="crumb"><a href="{{ '/books/' | relative_url }}">← All books</a></p>
 
 <article class="book">
@@ -9,39 +17,35 @@ layout: default
   </div>
 
   <div class="book-info">
-    {%- comment %}The eyebrow shows who reads the book. An episode can name someone else; otherwise it is Thyme.{% endcomment %}
-    {%- assign eyebrow = "Thyme reads" %}
-    {%- assign has_role = false %}
-    {%- assign role_eps = site.episodes | sort: "date" %}
-    {%- for ep in role_eps %}{% for entry in ep.books %}{% if entry.book == page.slug and entry.role and has_role == false %}{% assign eyebrow = entry.role %}{% assign has_role = true %}{% endif %}{% endfor %}{% endfor %}
-    <p class="eyebrow">{{ eyebrow }}</p>
+    {%- comment %}The eyebrow is a short sentence: who reads the book and in which episode, e.g. "Cale reads in episode 4".
+      An episode can name someone else ("Presented by Juniper"); without a role it is Thyme.{% endcomment %}
+    {%- assign eyebrow_eps = site.episodes | sort: "date" %}
+    <p class="eyebrow">
+      {%- assign first_hit = true %}
+      {%- for ep in eyebrow_eps %}{% for entry in ep.books %}{% if entry.book == page.slug %}
+        {%- unless first_hit %} · {% endunless %}{{ entry.role | default: "Thyme reads" }} in <a href="{{ ep.url | relative_url }}">{% if ep.number %}episode {{ ep.number }}{% else %}the ad{% endif %}</a>
+        {%- assign first_hit = false %}
+      {%- endif %}{% endfor %}{% endfor -%}
+    </p>
     <h1>{{ page.title }}</h1>
     {%- if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
     {%- if page.authors %}<p class="authors">by {{ page.authors | join: ", " }}</p>{% endif %}
-    <p class="facts">
-      {%- if page.publisher %}{{ page.publisher }}{% endif -%}
-      {%- if page.publisher and page.year %} · {% endif -%}
-      {%- if page.year %}{{ page.year }}{% endif -%}
-      {%- if page.language %} · {{ page.language }}{% endif -%}
-    </p>
+    {% include book-facts.html book=page %}
 
     <div class="prose">{{ content }}{% if page.note %}<p><span class="note">{{ page.note | smartify }}</span></p>{% endif %}</div>
 
     {% include book-links.html book=page %}
-
-    {%- assign shown = false %}
-    <section class="also in-episodes">
-      <p class="eyebrow">In the show</p>
-      <ul class="more-links mentions">
-        {%- assign eps = site.episodes | sort: "date" %}
-        {%- for ep in eps %}
-          {%- for entry in ep.books %}
-            {%- if entry.book == page.slug %}
-        <li><a href="{{ ep.url | relative_url }}">{% if ep.number %}Episode {{ ep.number }}{% else %}Ad{% endif %}</a>{% if entry.role %} <span class="mention-note">{{ entry.role }}</span>{% endif %}</li>
-            {%- endif %}
-          {%- endfor %}
-        {%- endfor %}
-      </ul>
-    </section>
   </div>
 </article>
+
+<nav class="pager" aria-label="Books">
+  {%- if prev_book %}
+  <a class="pager-prev" id="prev-page" href="{{ prev_book.url | relative_url }}"><span>← Previous</span> {{ prev_book.title }}</a>
+  {%- else %}<span></span>{% endif %}
+  {%- if next_book %}
+  <a class="pager-next" id="next-page" href="{{ next_book.url | relative_url }}"><span>Next →</span> {{ next_book.title }}</a>
+  {%- endif %}
+</nav>
+<p class="keys-hint">Tip: press ← or → to move between books.</p>
+
+{% include arrow-keys.html %}

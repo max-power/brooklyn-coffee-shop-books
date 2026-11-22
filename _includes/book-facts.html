@@ -1,0 +1,8 @@
+{%- comment -%} The small facts line under a book's authors: publisher, year, page count and language. Params: book {%- endcomment -%}
+{%- assign fb = include.book -%}
+{%- assign facts = "" | split: "" -%}
+{%- if fb.publisher %}{% assign facts = facts | push: fb.publisher %}{% endif -%}
+{%- if fb.year %}{% assign facts = facts | push: fb.year %}{% endif -%}
+{%- if fb.pages %}{% capture fp %}{{ fb.pages }} pages{% endcapture %}{% assign facts = facts | push: fp %}{% endif -%}
+{%- if fb.language %}{% assign facts = facts | push: fb.language %}{% endif -%}
+<p class="facts">{{ facts | join: " · " }}</p>

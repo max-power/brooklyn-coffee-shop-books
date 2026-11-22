@@ -1,6 +1,5 @@
 ---
 layout: default
-wide: true
 ---
 {%- assign all_eps = site.episodes | sort: "date" | reverse -%}
 {%- assign book_eps = all_eps | where_exp: "e", "e.books" -%}
@@ -15,11 +14,13 @@ wide: true
   </label>
 </section>
 
+<div class="full-bleed">
 <ul class="grid" id="grid">
   {%- for ep in book_eps %}
     {% include book-card.html episode=ep %}
   {%- endfor %}
 </ul>
+</div>
 <p class="empty" id="empty" hidden>No episodes match that search.</p>
 
 {%- if no_book_eps.size > 0 %}

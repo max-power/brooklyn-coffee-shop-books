@@ -7,7 +7,7 @@ title: All books
 
 <section class="hero">
   <h1>All books</h1>
-  <p>{{ all_books.size }} books, A to Z, with the episodes they appear in.</p>
+  <p>{{ all_books.size }} books, A to Z, with the episodes they appear in. <a href="{{ '/books.csv' | relative_url }}" download>Download as CSV</a>.</p>
   <label class="search">
     <span class="visually-hidden">Filter books</span>
     <input id="filter" type="search" placeholder="Filter by title, author or episode…" autocomplete="off">

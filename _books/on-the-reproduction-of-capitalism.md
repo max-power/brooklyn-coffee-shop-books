@@ -7,6 +7,8 @@ year: 2014
 isbn: "9781781681657"
 blurb: "Althusser on how capitalism keeps itself going, through the state and through ideology."
 links:
+  - label: "Publisher page (Verso)"
+    url: "https://www.versobooks.com/products/2354-on-the-reproduction-of-capitalism"
   - label: "Open Library"
     url: "https://openlibrary.org/works/OL17511414W"
 ---

@@ -7,6 +7,8 @@ year: 2024
 isbn: "9781839767623"
 blurb: "Jason Read reads Spinoza and Marx side by side to ask how work shapes us politically."
 links:
+  - label: "Publisher page (Verso)"
+    url: "https://www.versobooks.com/products/2920-the-double-shift"
   - label: "Kulturkaufhaus"
     url: "https://www.kulturkaufhaus.de/de/detail/ISBN-2244053567884/Read-Jason/The-Double-Shift"
 ---

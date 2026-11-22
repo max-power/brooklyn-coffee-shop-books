@@ -20,7 +20,8 @@ Two collections, one file per item:
 | Episodes | `_episodes/<number>.md` | `/episodes/100/` |
 | Books | `_books/<title-slug>.md` | `/books/on-the-clock/` |
 
-- The home page is a grid of episodes, newest first, plus a list of episodes without a book. `/books/` lists every book A to Z.
+- `/books.csv` is generated from `books.csv` in the project root: one row per book with its episode and reader, in episode order; `slug` gives the book page (`/books/<slug>/`) and cover (`/assets/covers/<slug>.jpg`), `episode_number` the episode page. It is linked from the books page.
+- The home page is a grid of episodes, newest first, plus a list of episodes without a book. `/episodes/` lists every episode (ads included) newest first, one row each with its number, title and the covers of its books. `/books/` lists every book A to Z.
 - On an episode page, ← and → (the arrow keys, or the links at the bottom) move to the previous and next episode.
 - Episodes are ordered by their `date` (air date). The `number` is only a label.
 - An episode lists its books by slug, so a book can appear in more than one episode, and an episode can have several books.
@@ -76,6 +77,7 @@ authors: ["First Author", "Second Author"]
 publisher: "Optional"
 year: 2024
 isbn: "9781234567890"        # used for buy links; optional
+pages: 320                    # optional: page count, shown with the publisher and year
 search: "title author"        # optional: search text for buy links when there is no ISBN
 language: "French"            # optional
 blurb: "One sentence shown on the episode card."
@@ -107,6 +109,15 @@ ruby script/fetch_covers.rb the-complacent-class  # only this book
 ```
 
 Check what it downloads, because a title search can return another edition or language. Books without a cover get a generated typographic placeholder. To set one by hand, drop the file in place under the book's name.
+
+## Page counts
+
+```bash
+ruby script/lookup_pages.rb                          # suggest page counts for books that have an ISBN but no pages
+ruby script/lookup_pages.rb --write the-double-shift # write the found count for the named books
+```
+
+The lookup asks Open Library and Google Books by ISBN. The numbers are only hints: they are often missing or are for another edition (it gave 48 pages for *On the Clock*, whose paperback has 352), so compare them with the publisher's page before writing one. Nothing is written unless the book is named.
 
 ## Affiliate links
 

@@ -6,7 +6,7 @@ publisher: "Duke University Press"
 isbn: "9781478023012"
 blurb: "Marcus Boon thinks about music and vibration as a way of doing politics that reaches beyond the human."
 links:
-  - label: "Publisher page"
+  - label: "Publisher page (Duke University Press)"
     url: "https://www.dukeupress.edu/the-politics-of-vibration"
   - label: "Author’s page (Marcus Boon)"
     url: "https://marcusboon.com/the-politics-of-vibration-music-as-a-cosmopolitical-practice/"

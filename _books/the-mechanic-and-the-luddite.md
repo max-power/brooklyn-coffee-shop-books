@@ -5,9 +5,10 @@ authors: ["Jathan Sadowski"]
 publisher: "University of California Press"
 year: 2025
 isbn: "9780520398078"
+pages: 296
 blurb: "Jathan Sadowski's critique of how capitalism shapes technology, and a case for taking the Luddites' side."
 links:
-  - label: "Publisher page"
+  - label: "Publisher page (UC Press)"
     url: "https://www.ucpress.edu/books/the-mechanic-and-the-luddite/paper"
 note: "The year and ISBN are for the University of California Press paperback."
 ---

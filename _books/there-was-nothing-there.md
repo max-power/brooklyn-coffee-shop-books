@@ -7,7 +7,7 @@ year: 2024
 isbn: "9781479815579"
 blurb: "A close look at how Williamsburg, Brooklyn was remade by gentrification, and who gets written out of the story."
 links:
-  - label: "Publisher page"
+  - label: "Publisher page (NYU Press)"
     url: "https://nyupress.org/9781479815579/there-was-nothing-there/"
 ---
 A study of the gentrification of Williamsburg, Brooklyn. It looks at how the neighborhood changed and at the way newcomers talk about the place, including the claim in the title that there was nothing there before.

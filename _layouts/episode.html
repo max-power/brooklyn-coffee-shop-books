@@ -9,65 +9,53 @@ layout: default
 {%- if idx > 0 %}{% assign prev_ep = all_eps[prev_idx] %}{% endif -%}
 {%- assign next_ep = all_eps[next_idx] -%}
 
-{%- assign multi = false -%}
-{%- if page.books.size > 1 %}{% assign multi = true %}{% endif -%}
-
-<p class="crumb"><a href="{{ '/' | relative_url }}">← All episodes</a></p>
 
 <header class="ep-head">
   {%- comment %}An episode with its own title (set in front matter) leads with it; otherwise the heading is "Episode N".{% endcomment %}
-  {%- if page.books == nil or page.title != page.slug %}
-  <p class="eyebrow">{% if page.number %}Episode {{ page.number }}{% else %}Ad{% endif %}</p>
-  <h1>{{ page.title }}</h1>
-  {%- else %}
-  <h1>Episode {{ page.number }}</h1>
-  {%- endif %}
-  {%- assign meta = "" | split: "" -%}
-  {%- if page.date_estimated != true %}{% capture m %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% endcapture %}{% assign meta = meta | push: m %}{% endif -%}
-  {%- if page.shop %}{% assign meta = meta | push: page.shop %}{% endif -%}
-  {%- if page.sponsor %}{% capture m %}Sponsored by {{ page.sponsor }}{% endcapture %}{% assign meta = meta | push: m %}{% endif -%}
-  {%- unless page.books %}{% assign meta = meta | push: "<em>No book this time</em>" %}{% endunless %}
-  <p class="ep-meta">{{ meta | join: " · " }}</p>
+  <div class="ep-title-row">
+    <div class="ep-title">
+    {%- if page.books == nil or page.title != page.slug %}
+    <p class="eyebrow">{% if page.number %}Episode {{ page.number }}{% else %}Ad{% endif %}{% if page.date_estimated != true %} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {%- else %}
+    <h1>Episode {{ page.number }}</h1>
+    {%- endif %}
+    </div>
+    {%- if page.youtube or page.instagram or page.imdb %}
+    <p class="watch">
+      {%- if page.youtube %}<a class="btn btn-icon" href="{{ page.youtube }}" rel="noopener" aria-label="Watch on YouTube" title="Watch on YouTube">{% include icon.html name="youtube" %}</a>{% endif %}
+      {%- if page.instagram %}<a class="btn btn-icon" href="{{ page.instagram }}" rel="noopener" aria-label="View on Instagram" title="View on Instagram">{% include icon.html name="instagram" %}</a>{% endif %}
+      {%- if page.imdb %}<a class="btn btn-icon" href="{{ page.imdb }}" rel="noopener" aria-label="View on IMDb" title="View on IMDb">{% include icon.html name="imdb" %}</a>{% endif %}
+    </p>
+    {%- endif %}
+  </div>
+  {%- comment %}Episodes without a book keep the header to the title and links; a single line below says there is no book.{% endcomment %}
+  {%- if page.books %}
+    {%- assign meta = "" | split: "" -%}
+    {%- comment %}The date is in the eyebrow above the title, unless the title is just "Episode N" (no eyebrow).{% endcomment %}
+    {%- if page.books != nil and page.title == page.slug and page.date_estimated != true %}{% capture m %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% endcapture %}{% assign meta = meta | push: m %}{% endif -%}
+    {%- if page.shop %}{% assign meta = meta | push: page.shop %}{% endif -%}
+    {%- if page.sponsor %}{% capture m %}Sponsored by {{ page.sponsor }}{% endcapture %}{% assign meta = meta | push: m %}{% endif -%}
+    <p class="ep-meta">{{ meta | join: " · " }}</p>
 
-  {%- if page.youtube or page.instagram or page.imdb %}
-  <p class="watch">
-    {%- if page.youtube %}<a class="btn btn-watch" href="{{ page.youtube }}" rel="noopener">▶ Watch on YouTube</a>{% endif %}
-    {%- if page.instagram %} <a class="btn{% unless page.youtube %} btn-watch{% endunless %}" href="{{ page.instagram }}" rel="noopener">{% unless page.youtube %}▶ {% endunless %}Instagram</a>{% endif %}
-    {%- if page.imdb %} <a class="btn" href="{{ page.imdb }}" rel="noopener">IMDb</a>{% endif %}
-  </p>
-  {%- endif %}
 
-  {%- if content != "" %}
-  <div class="prose episode-notes">{{ content }}</div>
+    {%- if content != "" %}
+    <div class="prose episode-notes">{{ content }}</div>
+    {%- endif %}
   {%- endif %}
 </header>
 
+{%- unless page.books %}
+<p class="ep-nobook">There is no book in this episode.</p>
+{%- endunless %}
+{%- if page.credits %}
+<div class="ep-credits">{{ page.credits | markdownify }}</div>
+{%- endif %}
+
 {%- if page.books %}
-<div class="ep-books{% if multi %} ep-books-multi{% endif %}">
+<div class="ep-books">
 {%- for entry in page.books %}
   {%- assign bk = site.books | where: "slug", entry.book | first %}
-  {%- if multi %}
-  {%- assign cover_path = "/assets/covers/" | append: bk.slug | append: ".jpg" %}
-  {%- assign has_cover = site.static_files | where: "path", cover_path | first %}
-  <section class="also{% if has_cover %} also-with-cover{% endif %}">
-    {%- if has_cover %}<a class="also-cover" href="{{ bk.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include cover.html book=bk real_only=true %}</a>{% endif %}
-    <div class="also-body">
-      <p class="eyebrow">{{ entry.role | default: "Thyme reads" }}</p>
-      <h2><a href="{{ bk.url | relative_url }}">{{ bk.title }}</a></h2>
-      {%- if bk.subtitle %}<p class="subtitle">{{ bk.subtitle }}</p>{% endif %}
-      {%- if bk.authors %}<p class="authors">by {{ bk.authors | join: ", " }}</p>{% endif %}
-      {%- if bk.publisher or bk.year %}
-      <p class="facts">
-        {%- if bk.publisher %}{{ bk.publisher }}{% endif -%}
-        {%- if bk.publisher and bk.year %} · {% endif -%}
-        {%- if bk.year %}{{ bk.year }}{% endif -%}
-      </p>
-      {%- endif %}
-      {%- if bk.blurb %}<p>{{ bk.blurb }}</p>{% endif %}
-      {% include book-links.html book=bk %}
-    </div>
-  </section>
-  {%- else %}
   <article class="book ep-book">
     <div class="book-cover">
       <a href="{{ bk.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include cover.html book=bk %}</a>
@@ -77,37 +65,23 @@ layout: default
       <h2><a href="{{ bk.url | relative_url }}">{{ bk.title }}</a></h2>
       {%- if bk.subtitle %}<p class="subtitle">{{ bk.subtitle }}</p>{% endif %}
       {%- if bk.authors %}<p class="authors">by {{ bk.authors | join: ", " }}</p>{% endif %}
-      <p class="facts">
-        {%- if bk.publisher %}{{ bk.publisher }}{% endif -%}
-        {%- if bk.publisher and bk.year %} · {% endif -%}
-        {%- if bk.year %}{{ bk.year }}{% endif -%}
-        {%- if bk.language %} · {{ bk.language }}{% endif -%}
-      </p>
+      {% include book-facts.html book=bk %}
       <div class="prose">{{ bk.content | markdownify }}{% if bk.note %}<p><span class="note">{{ bk.note | smartify }}</span></p>{% endif %}</div>
       {% include book-links.html book=bk %}
     </div>
   </article>
-  {%- endif %}
 {%- endfor %}
 </div>
 {%- endif %}
 
 <nav class="pager" aria-label="Episodes">
   {%- if prev_ep %}
-  <a class="pager-prev" id="prev-episode" href="{{ prev_ep.url | relative_url }}"><span>← {% if prev_ep.number %}Ep. {{ prev_ep.number }}{% else %}Ad{% endif %}</span> {{ prev_ep.title }}</a>
+  <a class="pager-prev" id="prev-page" href="{{ prev_ep.url | relative_url }}"><span>← {% if prev_ep.number %}Ep. {{ prev_ep.number }}{% else %}Ad{% endif %}</span> {{ prev_ep.title }}</a>
   {%- else %}<span></span>{% endif %}
   {%- if next_ep %}
-  <a class="pager-next" id="next-episode" href="{{ next_ep.url | relative_url }}"><span>{% if next_ep.number %}Ep. {{ next_ep.number }}{% else %}Ad{% endif %} →</span> {{ next_ep.title }}</a>
+  <a class="pager-next" id="next-page" href="{{ next_ep.url | relative_url }}"><span>{% if next_ep.number %}Ep. {{ next_ep.number }}{% else %}Ad{% endif %} →</span> {{ next_ep.title }}</a>
   {%- endif %}
 </nav>
 <p class="keys-hint">Tip: press ← or → to move between episodes.</p>
 
-<script>
-  document.addEventListener('keydown', function (e) {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
-    var link = e.key === 'ArrowLeft' ? document.getElementById('prev-episode')
-             : e.key === 'ArrowRight' ? document.getElementById('next-episode') : null;
-    if (link) { window.location.href = link.href; }
-  });
-</script>
+{% include arrow-keys.html %}

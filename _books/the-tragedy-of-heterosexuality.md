@@ -5,8 +5,11 @@ authors: ["Jane Ward"]
 publisher: "NYU Press"
 year: 2022
 isbn: "9781479804467"
+pages: 216
 blurb: "Jane Ward on why straight relationships so often seem marked by unhappiness, and why she thinks culture, not nature, is to blame."
 links:
+  - label: "Publisher page (NYU Press)"
+    url: "https://nyupress.org/9781479851553/the-tragedy-of-heterosexuality/"
   - label: "Open Library"
     url: "https://openlibrary.org/works/OL21691418W"
   - label: "Jane Ward on Amazon"

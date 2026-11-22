@@ -1,0 +1,13 @@
+{%- comment -%}
+  Left / right arrow keys follow the links with the ids "prev-page" and "next-page" (the pager at the bottom of the page).
+  Ignored while typing in a form field or when a modifier key is held. Used by the episode and book layouts.
+{%- endcomment -%}
+<script>
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    var link = e.key === 'ArrowLeft' ? document.getElementById('prev-page')
+             : e.key === 'ArrowRight' ? document.getElementById('next-page') : null;
+    if (link) { window.location.href = link.href; }
+  });
+</script>

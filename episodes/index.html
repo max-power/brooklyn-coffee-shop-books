@@ -1,0 +1,41 @@
+---
+layout: default
+title: All episodes
+permalink: /episodes/
+---
+{%- assign all_eps = site.episodes | sort: "date" | reverse -%}
+
+<section class="hero">
+  <h1>All episodes</h1>
+  <p>{{ all_eps.size }} episodes, newest first, with the books Thyme reads in each.</p>
+</section>
+
+<ol class="ep-index">
+  {%- for ep in all_eps %}
+  <li class="er">
+    <a class="er-head" href="{{ ep.url | relative_url }}">
+      <span class="ep-num">{% if ep.number %}Ep. {{ ep.number }}{% else %}Ad{% endif %}</span>
+      <span class="er-title">{{ ep.title }}</span>
+    </a>
+    <div class="er-books">
+      {%- for entry in ep.books %}
+      {%- assign bk = site.books | where: "slug", entry.book | first %}
+      {%- assign cover_path = "/assets/covers/" | append: bk.slug | append: ".jpg" %}
+      {%- assign has_cover = site.static_files | where: "path", cover_path | first %}
+      <a class="er-book" href="{{ bk.url | relative_url }}">
+        <span class="er-cover">
+          {%- if has_cover %}<img src="{{ cover_path | relative_url }}" alt="" loading="lazy">
+          {%- else %}{% include cover.html book=bk %}{% endif -%}
+        </span>
+        <span class="er-book-text">
+          <span class="er-book-title">{{ bk.title }}</span>
+          {%- if bk.authors %}<span class="er-book-authors">{{ bk.authors | join: ", " }}</span>{% endif %}
+        </span>
+      </a>
+      {%- else %}
+      <span class="er-none">No book in this episode</span>
+      {%- endfor %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

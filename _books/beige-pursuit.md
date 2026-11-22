@@ -4,6 +4,7 @@ authors: ["Sara Magenheimer"]
 publisher: "Wendy’s Subway"
 year: 2019
 isbn: "9781732708631"
+pages: 152
 blurb: "A fragmented, experimental book by the artist Sara Magenheimer, published by the Brooklyn press Wendy’s Subway."
 links:
   - label: "Publisher page (Wendy’s Subway)"

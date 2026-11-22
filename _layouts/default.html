@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
 </head>
-<body{% if page.wide %} class="wide"{% endif %}>
+<body>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="{{ '/' | relative_url }}">
@@ -31,7 +31,7 @@
       <nav class="header-links">
         {%- assign in_books = false -%}
         {%- if page.collection == "books" or page.url == "/books/" %}{% assign in_books = true %}{% endif %}
-        <a href="{{ '/' | relative_url }}"{% unless in_books %} aria-current="page"{% endunless %}>Episodes</a>
+        <a href="{{ '/episodes/' | relative_url }}"{% unless in_books %} aria-current="page"{% endunless %}>Episodes</a>
         <a href="{{ '/books/' | relative_url }}"{% if in_books %} aria-current="page"{% endif %}>Books</a>
       </nav>
     </div>
@@ -43,7 +43,13 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>An unofficial fan-made catalog of books featured in the Brooklyn Coffee Shop shorts, which star Pooja Tripathi as Thyme. Covers belong to their publishers.</p>
+      {%- if site.youtube_playlist != "" or site.instagram_url != "" %}
+      <p class="footer-links">
+        {%- if site.youtube_playlist != "" %}<a href="{{ site.youtube_playlist }}" rel="noopener">{% include icon.html name="youtube" %}Brooklyn Coffee Shop on YouTube</a>{% endif %}
+        {%- if site.instagram_url != "" %}<a href="{{ site.instagram_url }}" rel="noopener">{% include icon.html name="instagram" %}@bkcoffeeshop on Instagram</a>{% endif %}
+      </p>
+      {%- endif %}
+      <p>An unofficial fan-made catalog of books featured in the Brooklyn Coffee Shop shorts. Covers belong to their publishers.</p>
       {% if site.affiliates.bookshop_id != "" or site.affiliates.amazon_tag != "" %}
       <p>Some purchase links are affiliate links: if you buy through them, this site may earn a small commission at no extra cost to you.</p>
       {% endif %}

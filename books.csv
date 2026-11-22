@@ -1,0 +1,19 @@
+---
+layout: null
+permalink: /books.csv
+---
+﻿{% comment %}
+  Every book with the episode it appears in, one row per book, in episode order. The book page is
+  /books/<slug>/, the cover /assets/covers/<slug>.jpg and the episode page /episodes/<episode_number>/. UTF-8 with a byte order mark so
+  spreadsheet programs read the accents correctly. Fields are always quoted; see _includes/csv.html.
+{% endcomment %}"slug","title","subtitle","authors","publisher","year","pages","isbn","language","episode_number","reader","description"
+{% assign csv_eps = site.episodes | sort: "date" -%}
+{%- for ep in csv_eps -%}{%- for entry in ep.books -%}
+{%- assign bk = site.books | where: "slug", entry.book | first -%}
+{%- capture authors %}{{ bk.authors | join: "; " }}{% endcapture -%}
+{%- capture year %}{{ bk.year }}{% endcapture -%}
+{%- capture pages %}{{ bk.pages }}{% endcapture -%}
+{%- capture ep_number %}{{ ep.number }}{% endcapture -%}
+{%- capture reader %}{{ entry.role | default: "Thyme reads" }}{% endcapture -%}
+{% include csv.html v=bk.slug %},{% include csv.html v=bk.title %},{% include csv.html v=bk.subtitle %},{% include csv.html v=authors %},{% include csv.html v=bk.publisher %},{% include csv.html v=year %},{% include csv.html v=pages %},{% include csv.html v=bk.isbn %},{% include csv.html v=bk.language %},{% include csv.html v=ep_number %},{% include csv.html v=reader %},{% include csv.html v=bk.blurb %}
+{% endfor -%}{%- endfor -%}

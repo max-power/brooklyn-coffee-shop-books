@@ -1,0 +1,1 @@
+{%- assign csv_v = include.v | default: "" | strip_newlines | strip -%}"{{ csv_v | replace: '"', '""' }}"

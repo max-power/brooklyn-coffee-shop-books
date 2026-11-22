@@ -7,10 +7,14 @@ description: A catalog of the books featured in the Brooklyn Coffee Shop interne
 url: "https://kevin.melchert.xyz"
 baseurl: "/brooklyn-coffee-shop-books"
 
+# The show's own pages, linked in the footer. Leave blank to hide a link.
+youtube_playlist: "https://www.youtube.com/playlist?list=PLlA5JOqLo7rbZU3M2PTNXFn0Z6-joLQEB"
+instagram_url: "https://www.instagram.com/bkcoffeeshop/"
+
 # Affiliate IDs. Leave blank to link without affiliate tracking.
 # When any ID is set, a disclosure line is shown in the footer automatically.
 affiliates:
-  bookshop_id: ""   # bookshop.org affiliate ID -> https://bookshop.org/a/<id>/<isbn>
+  bookshop_id: "131474" # bookshop.org affiliate ID -> https://bookshop.org/a/<id>/<isbn>
   amazon_tag: ""    # Amazon Associates tracking ID, e.g. "yourname-20"
 
 collections:
