@@ -9,5 +9,6 @@ pages: 192
 cover_fit: whole
 blurb: "A prompt-driven workbook for reading your own birth chart, one placement at a time."
 goodreads: "https://www.goodreads.com/book/show/126244816-guided-astrology-workbook"
+openlibrary: "https://openlibrary.org/books/OL48267027M"
 ---
 A workbook that walks you through your own astrological signs and birth chart with guided, step-by-step prompts, using astrology as a tool for self-reflection.

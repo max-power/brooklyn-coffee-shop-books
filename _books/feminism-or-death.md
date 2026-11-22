@@ -8,6 +8,7 @@ isbn: "9781839764400"
 pages: 352
 blurb: "The 1974 book that coined \"ecofeminism\", linking the domination of women with the destruction of nature."
 note: "First published in French in 1974. The year shown is the English translation."
+openlibrary: "https://openlibrary.org/books/OL34193501M"
 links:
   - label: "Publisher page (Verso)"
     url: "https://www.versobooks.com/products/2829-feminism-or-death"

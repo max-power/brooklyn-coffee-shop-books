@@ -7,6 +7,7 @@ year: 2024
 isbn: "9781839767623"
 pages: 224
 blurb: "Jason Read reads Spinoza and Marx side by side to ask how work shapes us politically."
+openlibrary: "https://openlibrary.org/books/OL50646382M"
 links:
   - label: "Publisher page (Verso)"
     url: "https://www.versobooks.com/products/2920-the-double-shift"

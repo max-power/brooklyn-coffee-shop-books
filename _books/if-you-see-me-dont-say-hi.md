@@ -7,9 +7,8 @@ year: 2019
 isbn: "9781250183217"
 pages: 224
 blurb: "Neel Patel's debut collection of short stories about the lives and relationships of Indian American characters."
+openlibrary: "https://openlibrary.org/works/OL19747998W"
 links:
-  - label: "Open Library"
-    url: "https://openlibrary.org/works/OL19747998W"
   - label: "Neel Patel on Open Library"
     url: "https://openlibrary.org/authors/OL7538288A/Neel_Patel"
 note: "The ISBN is for the Flatiron Books paperback."

@@ -7,6 +7,7 @@ year: 2008
 isbn: "9781594201455"
 pages: 244
 blurb: "Pollan's case against reducing food to nutrients, and for simply eating real food."
+openlibrary: "https://openlibrary.org/books/OL18008081M"
 links:
   - label: "Author's page"
     url: "https://michaelpollan.com/books/in-defense-of-food/"

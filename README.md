@@ -99,6 +99,8 @@ A few sentences about the book, in your own words.
 
 Buy links for Bookshop.org and Amazon are generated automatically from the ISBN (or from `search`, or from the title and author). If the edition is out of print, set `buy_isbn` to the ISBN of one that can still be bought; the buttons use it, the rest of the entry keeps describing the edition on the cover.
 
+Every book page has an Open Library button. It uses `openlibrary:` (the URL of the book's Open Library page) when that is set, and otherwise searches Open Library for the title and author.
+
 ## Covers
 
 Covers are files named after the book: `assets/covers/<book-slug>.jpg`.

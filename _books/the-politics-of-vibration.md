@@ -7,6 +7,7 @@ year: 2022
 isbn: "9781478018391"
 pages: 288
 blurb: "Marcus Boon thinks about music and vibration as a way of doing politics that reaches beyond the human."
+openlibrary: "https://openlibrary.org/books/OL34792186M"
 links:
   - label: "Publisher page (Duke University Press)"
     url: "https://www.dukeupress.edu/the-politics-of-vibration"

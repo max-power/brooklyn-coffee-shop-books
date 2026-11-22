@@ -8,9 +8,7 @@ isbn: "9780690525731"
 pages: 88
 search: "Max Weber selections from his work S. M. Miller"
 blurb: "A selection of Max Weber's writings, introduced by the sociologist S. M. Miller."
-links:
-  - label: "Open Library"
-    url: "https://openlibrary.org/books/OL5878728M"
 note: "An older edition, so it may be easiest to find second-hand."
+openlibrary: "https://openlibrary.org/books/OL5878728M"
 ---
 A selection of writings by the sociologist Max Weber, with an introduction by S. M. Miller.

@@ -10,5 +10,6 @@ borrow:
   - label: "Borrow on Internet Archive"
     url: "https://archive.org/details/rapmusicstreetco0000keye"
 note: "Internet Archive lending is a free borrow with a library account, not a download."
+openlibrary: "https://openlibrary.org/books/OL9458344M"
 ---
 Cheryl Keyes follows rap's roots through African American oral and musical traditions and the culture of the street, and shows how the music grew into a global art form.

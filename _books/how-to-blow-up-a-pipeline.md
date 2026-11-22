@@ -7,11 +7,10 @@ year: 2021
 isbn: "9781839760266"
 pages: 208
 blurb: "Andreas Malm asks why the climate movement has stayed nonviolent and argues for escalating to sabotage of property."
+openlibrary: "https://openlibrary.org/books/OL35981865M/How_to_Blow_up_a_Pipeline"
 links:
   - label: "Publisher page (Verso)"
     url: "https://www.versobooks.com/products/2649-how-to-blow-up-a-pipeline"
-  - label: "Open Library"
-    url: "https://openlibrary.org/books/OL35981865M/How_to_Blow_up_a_Pipeline"
   - label: "Andreas Malm on Open Library"
     url: "https://openlibrary.org/authors/OL2821708A/Andreas_Malm"
 ---

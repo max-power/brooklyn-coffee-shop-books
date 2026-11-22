@@ -1,6 +1,6 @@
 {%- comment -%}
   Action buttons for a book: free/borrow links first, then retailers generated from the ISBN
-  (or title + author when there is no ISBN), then any extra links from front matter.
+  (or title + author when there is no ISBN), then Open Library (`openlibrary:` in the front matter, otherwise a search for the title and author), then any extra links from front matter.
   `buy_isbn` in the front matter overrides `isbn` for the buy buttons, for a book whose edition is out of print.
   Params: book
 {%- endcomment -%}
@@ -23,6 +23,12 @@
 
 {%- capture amazon_url %}https://www.amazon.com/s?k={{ q | uri_escape }}{% if site.affiliates.amazon_tag != "" %}&tag={{ site.affiliates.amazon_tag }}{% endif %}{% endcapture -%}
 
+{%- if book.openlibrary -%}
+  {%- assign openlibrary_url = book.openlibrary -%}
+{%- else -%}
+  {%- capture openlibrary_url %}https://openlibrary.org/search?q={{ book.title | append: " " | append: book.authors[0] | uri_escape }}{% endcapture -%}
+{%- endif -%}
+
 <div class="actions">
   {%- for link in book.free %}
   <a class="btn btn-free" href="{{ link.url }}" rel="noopener">{{ link.label | default: "Read it free" }}</a>
@@ -32,6 +38,7 @@
   {%- endfor %}
   <a class="btn btn-buy" href="{{ bookshop_url }}" rel="sponsored noopener">Buy on Bookshop.org</a>
   <a class="btn" href="{{ amazon_url }}" rel="sponsored noopener">Amazon</a>
+  <a class="btn" href="{{ openlibrary_url }}" rel="noopener">Open Library</a>
 </div>
 
 {%- if book.links or book.goodreads %}

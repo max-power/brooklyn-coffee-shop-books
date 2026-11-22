@@ -7,6 +7,7 @@ year: 2024
 isbn: "9781479815579"
 pages: 240
 blurb: "A close look at how Williamsburg, Brooklyn was remade by gentrification, and who gets written out of the story."
+openlibrary: "https://openlibrary.org/books/OL50620999M"
 links:
   - label: "Publisher page (NYU Press)"
     url: "https://nyupress.org/9781479815579/there-was-nothing-there/"

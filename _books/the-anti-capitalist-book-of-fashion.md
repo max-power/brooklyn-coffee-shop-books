@@ -7,6 +7,7 @@ isbn: "9780745346618"
 pages: 368
 blurb: "Tansy E. Hoskins on how the fashion industry runs on capitalism, and what it costs the people who make and wear its clothes."
 note: "The year, ISBN and page count are for the Pluto Press paperback (August 2022). The ebook ISBN is 9780745346632."
+openlibrary: "https://openlibrary.org/books/OL38004703M"
 links:
   - label: "Publisher page (Pluto Press)"
     url: "https://www.plutobooks.com/product/the-anti-capitalist-book-of-fashion/"

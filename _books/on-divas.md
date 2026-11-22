@@ -7,6 +7,7 @@ year: 2023
 isbn: "9781638931133"
 pages: 144
 blurb: "A short book of essays by Spencer Kornhaber on what makes a diva, from Beyoncé and Björk to Donald Trump."
+openlibrary: "https://openlibrary.org/books/OL48302235M"
 links:
   - label: "Publisher page (Zando)"
     url: "https://zandoprojects.com/books/on-divas-paperback"

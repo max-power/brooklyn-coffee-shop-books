@@ -7,9 +7,8 @@ year: 2018
 isbn: "9780143132370"
 pages: 258
 blurb: "An essay collection on intersectionality and identity that asks what feminism should do next."
+openlibrary: "https://openlibrary.org/works/OL21197972W"
 links:
-  - label: "Open Library"
-    url: "https://openlibrary.org/works/OL21197972W"
   - label: "June Eric-Udorie on Open Library"
     url: "https://openlibrary.org/authors/OL8117927A/June_Eric-Udorie"
 note: "June Eric-Udorie is the editor; the essays are by the contributors. The ISBN is for the Penguin Books edition."
