@@ -5,6 +5,7 @@ authors: ["Tyler Cowen"]
 publisher: "St. Martin’s Press"
 year: 2017
 isbn: "9781250108692"
+pages: 256
 blurb: "Economist Tyler Cowen on why Americans have become more settled and risk-averse, and what that costs the country."
 links:
   - label: "Open Library"

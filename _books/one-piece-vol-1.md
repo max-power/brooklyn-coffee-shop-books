@@ -5,6 +5,7 @@ authors: ["Eiichiro Oda"]
 publisher: "Shueisha (Jump Comics)"
 year: 1997
 isbn: "9784088725093"
+pages: 208
 language: "Japanese"
 blurb: "The first volume of Eiichiro Oda's long-running pirate adventure manga, here in its original Japanese edition."
 links:

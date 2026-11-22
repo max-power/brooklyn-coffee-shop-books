@@ -4,6 +4,8 @@ subtitle: "The Theory and Practice of Resistance to Work"
 authors: ["David Frayne"]
 publisher: "Zed Books"
 year: 2015
+isbn: "9781783601172"
+pages: 280
 blurb: "A critique of a work-centered society and a look at the people who resist it."
 links:
   - label: "Open Library"

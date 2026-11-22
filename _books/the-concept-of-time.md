@@ -5,6 +5,7 @@ authors: ["Martin Heidegger"]
 publisher: "Continuum"
 year: 2011
 isbn: "9781441105622"
+pages: 112
 blurb: "Heidegger's 1924 lecture on time, the first draft of the ideas he developed in Being and Time."
 links:
   - label: "Open Library"

@@ -5,6 +5,7 @@ authors: ["Stefanie Caponi"]
 publisher: "Zeitgeist"
 year: 2023
 isbn: "9780593690543"
+pages: 192
 cover_fit: whole
 blurb: "A prompt-driven workbook for reading your own birth chart, one placement at a time."
 goodreads: "https://www.goodreads.com/book/show/126244816-guided-astrology-workbook"

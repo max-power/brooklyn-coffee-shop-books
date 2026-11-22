@@ -5,6 +5,7 @@ authors: ["Greta Thunberg"]
 publisher: "Penguin"
 year: 2024
 isbn: "9780593492321"
+pages: 464
 blurb: "Greta Thunberg's collection of essays by leading scientists and writers on the climate crisis, what causes it, and what to do."
 links:
   - label: "Open Library"

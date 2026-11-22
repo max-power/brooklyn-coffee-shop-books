@@ -5,6 +5,7 @@ authors: ["Dan McQuillan"]
 publisher: "Bristol University Press"
 year: 2022
 isbn: "9781529213508"
+pages: 190
 blurb: "A case that AI is not neutral technology, and a call for collective resistance to its authoritarian tendencies."
 links:
   - label: "Open Library"

@@ -5,6 +5,7 @@ authors: ["Mark Fisher"]
 publisher: "Zero Books"
 year: 2009
 isbn: "9781803414317"
+pages: 120
 blurb: "Mark Fisher on how capitalism came to feel like the only possible system, and what that does to politics and mental health."
 note: "First published in 2009. The ISBN is for the Zero Classics edition, the one with the red-and-black skyscraper cover."
 links:

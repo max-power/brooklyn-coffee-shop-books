@@ -5,6 +5,7 @@ authors: ["Jason Read"]
 publisher: "Verso"
 year: 2024
 isbn: "9781839767623"
+pages: 224
 blurb: "Jason Read reads Spinoza and Marx side by side to ask how work shapes us politically."
 links:
   - label: "Publisher page (Verso)"

@@ -4,6 +4,7 @@ authors: ["Louann Brizendine"]
 publisher: "Morgan Road Books"
 year: 2006
 isbn: "9780767920100"
+pages: 304
 blurb: "A neuropsychiatrist's popular account of how hormones and brain biology shape women's lives, from girlhood to menopause."
 links:
   - label: "Open Library"

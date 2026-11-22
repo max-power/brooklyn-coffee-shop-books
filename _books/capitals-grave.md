@@ -5,6 +5,7 @@ authors: ["Jodi Dean"]
 publisher: "Verso"
 year: 2025
 isbn: "9781804295199"
+pages: 192
 blurb: "Jodi Dean argues that capitalism is giving way to neofeudalism, and asks what class struggle looks like now."
 links:
   - label: "Publisher page (Verso)"

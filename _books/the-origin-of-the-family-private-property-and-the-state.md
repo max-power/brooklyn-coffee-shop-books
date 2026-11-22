@@ -3,6 +3,8 @@ title: "The Origin of the Family, Private Property, and the State"
 authors: ["Friedrich Engels"]
 publisher: "International Publishers (New World Paperbacks)"
 year: 1972
+isbn: "9780717803590"
+pages: 285
 blurb: "Engels's 1884 account of how the family, property, and the state developed together. A foundational text for Marxist feminism."
 note: "First published in German in 1884. The cover shows the New World Paperbacks edition (NW-147), edited with an introduction by Eleanor Burke Leacock. The year is for that edition."
 links:

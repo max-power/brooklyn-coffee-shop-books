@@ -5,6 +5,7 @@ authors: ["Byron Morrison"]
 publisher: "Morgan James Publishing"
 year: 2023
 isbn: "9781636980645"
+pages: 192
 blurb: "A self-help book on seven ways to stop getting in your own way."
 goodreads: "https://www.goodreads.com/book/show/121254667-maybe-you-should-give-up"
 ---

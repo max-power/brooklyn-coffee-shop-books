@@ -5,6 +5,7 @@ authors: ["June Eric-Udorie"]
 publisher: "Penguin Books"
 year: 2018
 isbn: "9780143132370"
+pages: 258
 blurb: "An essay collection on intersectionality and identity that asks what feminism should do next."
 links:
   - label: "Open Library"

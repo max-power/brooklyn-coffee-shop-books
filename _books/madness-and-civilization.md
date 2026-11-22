@@ -5,6 +5,7 @@ authors: ["Michel Foucault"]
 publisher: "Routledge"
 year: 2001
 isbn: "9780415255394"
+pages: 282
 blurb: "Foucault's history of how Europe came to confine and define madness."
 note: "First published in French in 1961. The year shown is the Routledge Classics edition."
 ---

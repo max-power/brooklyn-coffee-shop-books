@@ -5,6 +5,7 @@ authors: ["Rick Steves"]
 publisher: "Avalon Travel"
 year: 2018
 isbn: "9781631217630"
+pages: 304
 blurb: "Rick Steves argues that travel, done with an open mind, can change how Americans see the world and their place in it."
 links:
   - label: "Open Library"

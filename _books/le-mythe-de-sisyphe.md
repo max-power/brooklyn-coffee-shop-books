@@ -3,6 +3,8 @@ title: "Le Mythe de Sisyphe"
 authors: ["Albert Camus"]
 publisher: "Gallimard (Idées)"
 year: 1942
+isbn: "9782070322886"
+pages: 187
 language: "French"
 blurb: "Camus's essay on the absurd, which asks whether life is worth living and ends by imagining Sisyphus happy."
 goodreads: "https://www.goodreads.com/book/show/129485029-le-mythe-de-sisyphe"

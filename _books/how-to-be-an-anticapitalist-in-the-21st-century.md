@@ -4,6 +4,7 @@ authors: ["Erik Olin Wright"]
 publisher: "Verso"
 year: 2019
 isbn: "9781788739559"
+pages: 176
 blurb: "A sociologist's case against capitalism and a map of the strategies for moving beyond it. The author's draft is free to read."
 free:
   - label: "Read the free draft (PDF)"

@@ -5,6 +5,7 @@ authors: ["Bertolt Brecht"]
 publisher: "Hill and Wang"
 year: 1964
 isbn: "9780809005420"
+pages: 294
 blurb: "Brecht's essays, notes, and speeches on epic theatre, collected and translated by John Willett."
 links:
   - label: "Open Library"

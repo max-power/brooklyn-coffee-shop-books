@@ -4,6 +4,7 @@ authors: ["Bini Adamczak"]
 publisher: "MIT Press"
 year: 2017
 isbn: "9780262533355"
+pages: 112
 blurb: "A playful, accessible introduction to communist ideas, written in the form of a children's book."
 links:
   - label: "Open Library"

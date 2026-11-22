@@ -5,6 +5,7 @@ authors: ["Jacques Derrida"]
 publisher: "Routledge"
 year: 2006
 isbn: "9780415389570"
+pages: 288
 blurb: "Derrida on why Marx's ideas keep haunting politics after the fall of the Soviet bloc."
 goodreads: "https://www.goodreads.com/book/show/80473.Specters_of_Marx"
 note: "First published in French in 1993. The year and ISBN are for the Routledge paperback shown on Goodreads."

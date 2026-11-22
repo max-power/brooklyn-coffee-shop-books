@@ -5,6 +5,7 @@ authors: ["Sara Martucci"]
 publisher: "NYU Press"
 year: 2024
 isbn: "9781479815579"
+pages: 240
 blurb: "A close look at how Williamsburg, Brooklyn was remade by gentrification, and who gets written out of the story."
 links:
   - label: "Publisher page (NYU Press)"

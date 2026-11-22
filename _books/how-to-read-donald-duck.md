@@ -2,7 +2,10 @@
 title: "How to Read Donald Duck"
 subtitle: "Imperialist Ideology in the Disney Comic"
 authors: ["Ariel Dorfman", "Armand Mattelart"]
+publisher: "International General"
 year: 1971
+isbn: "9780884770237"
+pages: 120
 blurb: "A classic of media criticism that reads Disney comics as carriers of capitalist and imperialist ideology."
 links:
   - label: "Open Library"

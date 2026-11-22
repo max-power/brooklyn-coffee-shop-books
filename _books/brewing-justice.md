@@ -4,6 +4,8 @@ subtitle: "Fair Trade Coffee, Sustainability, and Survival"
 authors: ["Daniel Jaffee"]
 publisher: "University of California Press"
 year: 2007
+isbn: "9780520249592"
+pages: 346
 blurb: "A sociologist's study of what fair trade coffee has, and hasn't, done for the farmers who grow it."
 links:
   - label: "Open Library"

@@ -5,6 +5,7 @@ authors: ["Rutger Bregman"]
 publisher: "Little, Brown and Company"
 year: 2017
 isbn: "9780316471916"
+pages: 336
 blurb: "Rutger Bregman's case that ideas like universal basic income, a shorter workweek, and open borders are more realistic than they sound."
 links:
   - label: "Open Library"

@@ -4,6 +4,8 @@ subtitle: "Its Meaning and History"
 authors: ["Hans Kohn"]
 publisher: "Van Nostrand (Anvil Books)"
 year: 1965
+isbn: "9780898744774"
+pages: 192
 cover_fit: whole
 blurb: "A historian’s concise account of what nationalism is and how it arose."
 borrow:

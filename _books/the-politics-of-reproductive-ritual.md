@@ -4,6 +4,7 @@ authors: ["Karen Ericksen Paige", "Jeffery M. Paige"]
 publisher: "University of California Press"
 year: 1982
 isbn: "9780520047822"
+pages: 380
 blurb: "An anthropological study of why societies build rituals around birth, puberty, and marriage, and how politics and power shape them."
 links:
   - label: "Publisher page (UC Press)"

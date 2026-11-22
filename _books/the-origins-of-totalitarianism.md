@@ -2,7 +2,9 @@
 title: "The Origins of Totalitarianism"
 authors: ["Hannah Arendt"]
 publisher: "Mariner Books (Mariner Classics)"
+year: 2024
 isbn: "9780063354487"
+pages: 576
 blurb: "Hannah Arendt's study of how antisemitism, imperialism, and the breakdown of political life made Nazi and Stalinist regimes possible."
 links:
   - label: "Open Library"

@@ -5,6 +5,7 @@ authors: ["Dan Slater"]
 publisher: "Current"
 year: 2013
 isbn: "9781591845317"
+pages: 256
 blurb: "Dan Slater on how online dating and matchmaking technology changed the way people meet and pair up."
 links:
   - label: "Open Library"

@@ -2,7 +2,10 @@
 title: "Peter Pan Syndrome"
 subtitle: "A step-by-step guide to overcome immaturity and embrace adulthood"
 authors: ["Space Light"]
+publisher: "Independently published"
+year: 2024
 isbn: "9798332549236"
+pages: 102
 blurb: "A self-help guide to outgrowing immaturity and taking on the responsibilities of adulthood."
 goodreads: "https://www.goodreads.com/book/show/216213454-peter-pan-syndrome"
 links:

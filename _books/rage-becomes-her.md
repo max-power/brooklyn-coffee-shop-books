@@ -5,6 +5,7 @@ authors: ["Soraya L. Chemaly"]
 publisher: "Atria Books"
 year: 2018
 isbn: "9781501189555"
+pages: 416
 blurb: "Soraya Chemaly on why women are taught to suppress anger, and how reclaiming it can drive change."
 goodreads: "https://www.goodreads.com/author/show/7824894.Soraya_Chemaly"
 links:

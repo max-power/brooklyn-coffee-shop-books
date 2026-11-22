@@ -5,6 +5,7 @@ authors: ["Smedley D. Butler"]
 publisher: "Feral House"
 year: 2003
 isbn: "9780922915866"
+pages: 80
 blurb: "A retired Marine general's short 1935 argument that wars are fought for private profit."
 links:
   - label: "Open Library"

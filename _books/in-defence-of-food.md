@@ -2,7 +2,10 @@
 title: "In Defence of Food"
 subtitle: "The Myth of Nutrition and the Pleasures of Eating"
 authors: ["Michael Pollan"]
+publisher: "Penguin Press"
 year: 2008
+isbn: "9781594201455"
+pages: 244
 blurb: "Pollan's case against reducing food to nutrients, and for simply eating real food."
 links:
   - label: "Author's page"

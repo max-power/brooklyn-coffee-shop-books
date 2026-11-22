@@ -4,6 +4,7 @@ authors: ["Eve Kosofsky Sedgwick"]
 publisher: "University of California Press"
 year: 2008
 isbn: "9780520254060"
+pages: 276
 blurb: "A founding text of queer theory on how the closet shapes what modern culture claims to know."
 note: "First published in 1990. The year and ISBN are for the updated edition with a new preface."
 links:

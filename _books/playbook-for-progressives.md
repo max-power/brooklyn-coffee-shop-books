@@ -5,6 +5,7 @@ authors: ["Eric Mann"]
 publisher: "Beacon Press"
 year: 2011
 isbn: "9780807047354"
+pages: 232
 blurb: "Eric Mann's guide to what makes a good organizer, drawn from decades of work in social movements."
 links:
   - label: "Open Library"

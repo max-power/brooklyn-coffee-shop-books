@@ -5,6 +5,7 @@ authors: ["Neel Patel"]
 publisher: "Flatiron Books"
 year: 2019
 isbn: "9781250183217"
+pages: 224
 blurb: "Neel Patel's debut collection of short stories about the lives and relationships of Indian American characters."
 links:
   - label: "Open Library"

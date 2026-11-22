@@ -5,6 +5,7 @@ authors: ["Lena Dunham"]
 publisher: "Random House"
 year: 2026
 isbn: "9780593129326"
+pages: 416
 blurb: "Lena Dunham's memoir about fame, illness, and ambition, and what chasing her dreams cost."
 goodreads: "https://www.goodreads.com/en/book/show/52545816-famesick"
 ---

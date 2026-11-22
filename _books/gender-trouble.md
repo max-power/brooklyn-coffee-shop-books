@@ -5,6 +5,7 @@ authors: ["Judith Butler"]
 publisher: "Routledge"
 year: 2006
 isbn: "9780415389556"
+pages: 272
 blurb: "Judith Butler's influential argument that gender is something people perform, not something they simply are."
 links:
   - label: "Open Library"

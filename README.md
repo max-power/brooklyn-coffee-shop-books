@@ -97,7 +97,7 @@ cover_fit: whole              # optional: odd-shaped cover; show it uncropped on
 A few sentences about the book, in your own words.
 ```
 
-Buy links for Bookshop.org and Amazon are generated automatically from the ISBN (or from `search`, or from the title and author).
+Buy links for Bookshop.org and Amazon are generated automatically from the ISBN (or from `search`, or from the title and author). If the edition is out of print, set `buy_isbn` to the ISBN of one that can still be bought; the buttons use it, the rest of the entry keeps describing the edition on the cover.
 
 ## Covers
 

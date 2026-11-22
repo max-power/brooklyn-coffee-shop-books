@@ -5,6 +5,7 @@ authors: ["Andreas Malm"]
 publisher: "Verso"
 year: 2021
 isbn: "9781839760266"
+pages: 208
 blurb: "Andreas Malm asks why the climate movement has stayed nonviolent and argues for escalating to sabotage of property."
 links:
   - label: "Publisher page (Verso)"

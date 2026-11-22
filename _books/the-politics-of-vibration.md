@@ -3,7 +3,9 @@ title: "The Politics of Vibration"
 subtitle: "Music as a Cosmopolitical Practice"
 authors: ["Marcus Boon"]
 publisher: "Duke University Press"
-isbn: "9781478023012"
+year: 2022
+isbn: "9781478018391"
+pages: 288
 blurb: "Marcus Boon thinks about music and vibration as a way of doing politics that reaches beyond the human."
 links:
   - label: "Publisher page (Duke University Press)"

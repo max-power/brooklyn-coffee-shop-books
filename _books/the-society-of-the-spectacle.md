@@ -4,6 +4,7 @@ authors: ["Guy Debord"]
 publisher: "Critical Editions"
 year: 2021
 isbn: "9781922491282"
+pages: 128
 blurb: "Debord's 1967 critique of a society where images and consumption stand in for lived experience."
 links:
   - label: "Open Library"

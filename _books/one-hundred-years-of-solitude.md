@@ -4,6 +4,7 @@ authors: ["Gabriel García Márquez"]
 publisher: "HarperCollins (Perennial Classics)"
 year: 2003
 isbn: "9780060531041"
+pages: 432
 blurb: "García Márquez's landmark novel following seven generations of the Buendía family in the town of Macondo."
 links:
   - label: "Open Library"

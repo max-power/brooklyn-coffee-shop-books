@@ -3,7 +3,9 @@ title: "Subjectivity and Truth"
 subtitle: "Lectures at the Collège de France, 1980-1981"
 authors: ["Michel Foucault"]
 publisher: "Picador"
+year: 2019
 isbn: "9781250195081"
+pages: 352
 blurb: "Foucault's Collège de France lectures on how people have come to tell the truth about themselves and care for the self."
 links:
   - label: "Open Library"

@@ -4,6 +4,7 @@ authors: ["Cheryl Lynette Keyes"]
 publisher: "University of Illinois Press"
 year: 2002
 isbn: "9780252072017"
+pages: 336
 blurb: "An ethnomusicologist traces rap back through African American oral traditions and the culture of the streets."
 borrow:
   - label: "Borrow on Internet Archive"

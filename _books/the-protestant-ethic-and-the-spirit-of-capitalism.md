@@ -4,6 +4,7 @@ authors: ["Max Weber"]
 publisher: "Dover Publications"
 year: 2003
 isbn: "9780486427034"
+pages: 320
 blurb: "Max Weber's classic argument that Protestant ideas about work and calling helped shape modern capitalism."
 links:
   - label: "Open Library"

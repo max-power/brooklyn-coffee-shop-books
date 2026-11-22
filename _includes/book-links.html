@@ -1,10 +1,12 @@
 {%- comment -%}
   Action buttons for a book: free/borrow links first, then retailers generated from the ISBN
   (or title + author when there is no ISBN), then any extra links from front matter.
+  `buy_isbn` in the front matter overrides `isbn` for the buy buttons, for a book whose edition is out of print.
   Params: book
 {%- endcomment -%}
 {%- assign book = include.book -%}
-{%- assign q = book.isbn -%}
+{%- assign buy_isbn = book.buy_isbn | default: book.isbn -%}
+{%- assign q = buy_isbn -%}
 {%- unless q and q != "" -%}
   {%- assign q = book.search -%}
 {%- endunless -%}
@@ -13,8 +15,8 @@
 {%- endunless -%}
 
 {%- assign bookshop_id = site.affiliates.bookshop_id -%}
-{%- if bookshop_id != "" and book.isbn -%}
-  {%- capture bookshop_url %}https://bookshop.org/a/{{ bookshop_id }}/{{ book.isbn }}{% endcapture -%}
+{%- if bookshop_id != "" and buy_isbn -%}
+  {%- capture bookshop_url %}https://bookshop.org/a/{{ bookshop_id }}/{{ buy_isbn }}{% endcapture -%}
 {%- else -%}
   {%- capture bookshop_url %}https://bookshop.org/search?keywords={{ q | uri_escape }}{% endcapture -%}
 {%- endif -%}

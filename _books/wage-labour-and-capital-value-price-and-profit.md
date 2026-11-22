@@ -4,6 +4,7 @@ authors: ["Karl Marx"]
 publisher: "International Publishers"
 year: 2021
 isbn: "9780717804702"
+pages: 114
 blurb: "Two short works in which Marx explains wages, profit, and the value of labour in plain terms."
 links:
   - label: "Open Library"

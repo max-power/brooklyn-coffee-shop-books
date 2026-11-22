@@ -5,6 +5,7 @@ authors: ["Antonio Gramsci"]
 publisher: "New York University Press"
 year: 2000
 isbn: "9780814727102"
+pages: 447
 blurb: "A selection of Gramsci's writings, from his early journalism to the prison notebooks, edited by David Forgacs."
 links:
   - label: "Open Library"

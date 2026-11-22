@@ -4,6 +4,7 @@ authors: ["Jean Baudrillard"]
 publisher: "University of Michigan Press"
 year: 1994
 isbn: "9780472065219"
+pages: 164
 blurb: "Baudrillard's argument that signs and images have come to replace reality, leaving us in a world of copies without originals."
 links:
   - label: "Open Library"

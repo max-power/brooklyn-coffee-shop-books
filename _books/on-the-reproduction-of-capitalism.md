@@ -5,6 +5,7 @@ authors: ["Louis Althusser"]
 publisher: "Verso"
 year: 2014
 isbn: "9781781681657"
+pages: 320
 blurb: "Althusser on how capitalism keeps itself going, through the state and through ideology."
 links:
   - label: "Publisher page (Verso)"

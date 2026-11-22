@@ -3,6 +3,7 @@ title: "Karl Marx and the Close of His System"
 subtitle: "A Criticism of the Marxist Theory of Value and the Price of Production"
 authors: ["Eugen von Böhm-Bawerk"]
 publisher: "Pantianos Classics"
+year: 2019
 isbn: "9781789871456"
 pages: 78
 blurb: "Böhm-Bawerk’s classic 1896 critique of Marx’s economic theory, a founding text of the Austrian school’s case against Marxism."

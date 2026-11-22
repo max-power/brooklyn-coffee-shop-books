@@ -4,6 +4,7 @@ authors: ["Slavoj Žižek"]
 publisher: "Verso"
 year: 2009
 isbn: "9781844674282"
+pages: 158
 blurb: "Žižek on the 2008 financial crisis and what it exposes about the limits of liberal capitalism."
 links:
   - label: "Publisher page (Verso)"

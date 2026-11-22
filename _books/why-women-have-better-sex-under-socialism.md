@@ -5,6 +5,7 @@ authors: ["Kristen R. Ghodsee"]
 publisher: "Bold Type Books"
 year: 2018
 isbn: "9781645036364"
+pages: 256
 blurb: "Kristen Ghodsee argues that women's economic independence, which state socialism gave many women, shapes their lives, including their intimate lives."
 note: "First published in 2018. The ISBN is for the Bold Type Books paperback with the orange rose cover."
 links:
