@@ -123,7 +123,9 @@ p, li, blockquote, .blurb, .prose, .more-links a { text-wrap: pretty; }
 .keys-hint { margin: 10px 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
 .episode-notes { margin-top: 18px; }
 .book-index { list-style: none; margin: 0 0 40px; padding: 0; columns: 320px; column-gap: 40px; }
-.book-index li { break-inside: avoid; padding: 6px 0; line-height: 1.4; }
+.book-index li { display: flex; align-items: flex-start; gap: 12px; break-inside: avoid; padding: 6px 0; line-height: 1.4; }
+.book-index li[hidden] { display: none; }
+.bi-text { min-width: 0; }
 .book-index .bi-title { font: 700 1rem var(--serif); color: var(--ink); text-decoration: none; }
 .book-index .bi-title:hover { color: var(--accent); }
 .book-index .bi-authors { display: block; font-size: .85rem; color: var(--muted); }
@@ -237,15 +239,15 @@ html { overflow-x: clip; } /* 100vw includes a classic scrollbar; don't let it c
 .er-head:hover .er-title { color: var(--accent); }
 .er-title { font: 700 1.15rem/1.25 var(--serif); }
 .er-books { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-.er-book { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.er-book { display: flex; align-items: flex-start; gap: 12px; color: var(--ink); text-decoration: none; }
 .er-book:hover .er-book-title { color: var(--accent); }
 .er-book-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .er-book-title { font-size: .95rem; line-height: 1.3; text-wrap: pretty; }
 .er-book-authors { font-size: .82rem; line-height: 1.3; color: var(--muted); }
-.er-cover { display: flex; flex: none; width: 30px; height: 40px; align-items: center; justify-content: center; } /* same slot for every cover, so the titles line up */
-.er-cover img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 2px 4px 4px 2px; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 3px 8px -3px rgb(40 20 10 / .4); }
-.er-cover .cover { width: 100%; }
-.er-none { color: var(--muted); font-size: .9rem; }
+.er-cover, .bi-cover { display: flex; flex: none; width: 30px; height: 40px; align-items: center; justify-content: center; } /* same slot for every cover, so the titles line up */
+.er-cover img, .bi-cover img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 2px 4px 4px 2px; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 3px 8px -3px rgb(40 20 10 / .4); }
+.er-cover .cover, .bi-cover .cover { width: 100%; }
+.er-none { color: var(--muted); font-size: .9rem; font-style: italic; }
 @media (min-width: 700px) {
   .er { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); column-gap: 32px; align-items: start; }
 }

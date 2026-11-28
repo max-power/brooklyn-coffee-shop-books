@@ -38,6 +38,9 @@ layout: default
     {%- if page.sponsor %}{% capture m %}Sponsored by {{ page.sponsor }}{% endcapture %}{% assign meta = meta | push: m %}{% endif -%}
     <p class="ep-meta">{{ meta | join: " · " }}</p>
 
+    {%- if page.credits %}
+    <div class="ep-credits">{{ page.credits | markdownify }}</div>
+    {%- endif %}
 
     {%- if content != "" %}
     <div class="prose episode-notes">{{ content }}</div>
@@ -48,9 +51,7 @@ layout: default
 {%- unless page.books %}
 <p class="ep-nobook">There is no book in this episode.</p>
 {%- endunless %}
-{%- if page.credits %}
-<div class="ep-credits">{{ page.credits | markdownify }}</div>
-{%- endif %}
+
 
 {%- if page.books %}
 <div class="ep-books">
