@@ -23,6 +23,9 @@
 
 {%- capture amazon_url %}https://www.amazon.com/s?k={{ q | uri_escape }}{% if site.affiliates.amazon_tag != "" %}&tag={{ site.affiliates.amazon_tag }}{% endif %}{% endcapture -%}
 
+{%- comment %}European shops: plain search links on the same ISBN, no affiliate IDs.{% endcomment -%}
+{%- assign eu_q = q | uri_escape -%}
+
 {%- if book.openlibrary -%}
   {%- assign openlibrary_url = book.openlibrary -%}
 {%- else -%}
@@ -38,6 +41,10 @@
   {%- endfor %}
   <a class="btn btn-buy" href="{{ bookshop_url }}" rel="sponsored noopener">Buy on Bookshop.org</a>
   <a class="btn" href="{{ amazon_url }}" rel="sponsored noopener">Amazon</a>
+  <a class="btn" href="https://www.genialokal.de/Suche/?q={{ eu_q }}" rel="noopener">genialokal</a>
+  <a class="btn" href="https://www.thalia.de/suche?sq={{ eu_q }}" rel="noopener">Thalia</a>
+  <a class="btn" href="https://blackwells.co.uk/bookshop/search/?keyword={{ eu_q }}" rel="noopener">Blackwell’s</a>
+  <a class="btn" href="https://www.fnac.com/SearchResult/ResultList.aspx?Search={{ eu_q }}" rel="noopener">Fnac</a>
   <a class="btn" href="{{ openlibrary_url }}" rel="noopener">Open Library</a>
 </div>
 
