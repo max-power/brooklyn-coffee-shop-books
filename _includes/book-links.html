@@ -1,5 +1,5 @@
 {%- comment -%}
-  Action buttons for a book: free/borrow links first, then retailers generated from the ISBN
+  Action buttons for a book: free/borrow links first, then a "Buying Options" button that opens the retailers, generated from the ISBN
   (or title + author when there is no ISBN), then Open Library (`openlibrary:` in the front matter, otherwise a search for the title and author), then any extra links from front matter.
   `buy_isbn` in the front matter overrides `isbn` for the buy buttons, for a book whose edition is out of print.
   Params: book
@@ -39,12 +39,17 @@
   {%- for link in book.borrow %}
   <a class="btn btn-borrow" href="{{ link.url }}" rel="noopener">{{ link.label | default: "Borrow it" }}</a>
   {%- endfor %}
-  <a class="btn btn-buy" href="{{ bookshop_url }}" rel="sponsored noopener">Buy on Bookshop.org</a>
-  <a class="btn" href="{{ amazon_url }}" rel="sponsored noopener">Amazon</a>
-  <a class="btn" href="https://www.genialokal.de/Suche/?q={{ eu_q }}" rel="noopener">genialokal</a>
-  <a class="btn" href="https://www.thalia.de/suche?sq={{ eu_q }}" rel="noopener">Thalia</a>
-  <a class="btn" href="https://blackwells.co.uk/bookshop/search/?keyword={{ eu_q }}" rel="noopener">Blackwell’s</a>
-  <a class="btn" href="https://www.fnac.com/SearchResult/ResultList.aspx?Search={{ eu_q }}" rel="noopener">Fnac</a>
+  <details class="buy">
+    <summary class="btn btn-buy">Buying Options</summary>
+    <ul>
+      <li><a href="{{ bookshop_url }}" rel="sponsored noopener">Bookshop.org</a></li>
+      <li><a href="{{ amazon_url }}" rel="sponsored noopener">Amazon</a></li>
+      <li><a href="https://www.genialokal.de/Suche/?q={{ eu_q }}" rel="noopener">genialokal</a></li>
+      <li><a href="https://www.thalia.de/suche?sq={{ eu_q }}" rel="noopener">Thalia</a></li>
+      <li><a href="https://blackwells.co.uk/bookshop/search/?keyword={{ eu_q }}" rel="noopener">Blackwell’s</a></li>
+      <li><a href="https://www.kulturkaufhaus.de/de/suchergebnis?bpmquery={{ eu_q }}" rel="noopener">Dussmann</a></li>
+    </ul>
+  </details>
   <a class="btn" href="{{ openlibrary_url }}" rel="noopener">Open Library</a>
 </div>
 

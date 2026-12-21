@@ -201,6 +201,19 @@ p, li, blockquote, .blurb, .prose, .more-links a { text-wrap: pretty; }
 .btn-buy { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn-buy:hover { filter: brightness(1.08); }
 .btn-free { background: var(--free); color: var(--accent-ink); border-color: var(--free); }
+/* "Buying Options": one button that opens the list of shops. */
+.actions { align-items: flex-start; }
+.buy { width: min(280px, 100%); }
+.buy > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; cursor: pointer; }
+.buy > summary::-webkit-details-marker { display: none; }
+.buy > summary::after { content: "\25BC"; content: "\25BC" / ""; font-size: .6rem; }
+.buy[open] > summary { border-radius: 22px 22px 0 0; background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.buy[open] > summary::after { content: "\25B2"; content: "\25B2" / ""; }
+.buy ul { list-style: none; margin: 0; padding: 6px 0; background: var(--accent); border-radius: 0 0 22px 22px; }
+.buy li a { display: flex; justify-content: space-between; padding: 9px 20px; font-weight: 600; font-size: .92rem; text-decoration: none; color: var(--accent-ink); }
+.buy li a::after { content: "\2197\FE0E"; content: "\2197\FE0E" / ""; }
+.buy li a:hover { text-decoration: underline; }
+.buy li a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -4px; }
 .more-links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; margin: 0; font-size: .9rem; }
 .watch { margin: 22px 0 0; }
 .btn-watch { background: var(--ink); color: var(--bg); border-color: var(--ink); }
