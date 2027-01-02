@@ -1,4 +1,4 @@
-# Brooklyn Coffee Shop Books
+# Brooklyn Book Shop
 
 A small Jekyll site cataloguing every book in the Brooklyn Coffee Shop shorts, organized by episode: cover, short description, and where to buy, borrow, or read it free.
 
